@@ -1,37 +1,47 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { TEAM, SERVICES } from "@/lib/content";
 
 /* -------------------------------------------------------------------------- */
 /*                              Datos compartidos                             */
 /* -------------------------------------------------------------------------- */
 
-export const NAV_LINKS = [
+type NavChild = { label: string; href: string };
+type NavLink = { label: string; href: string; children?: NavChild[] };
+
+export const NAV_LINKS: NavLink[] = [
+  { label: "Inicio", href: "/" },
   { label: "Nosotros", href: "/sobre-nosotros" },
-  { label: "Servicios", href: "/servicios" },
+  {
+    label: "Servicios",
+    href: "/servicios",
+    children: SERVICES.map((service) => ({
+      label: service.title,
+      href: `/servicios/${service.slug}`,
+    })),
+  },
   { label: "Instalaciones", href: "/instalaciones" },
   { label: "Nuestro Equipo", href: "/equipo" },
   { label: "Blog", href: "/blog" },
   { label: "Contacto", href: "/contacto" },
 ];
 
-const FOOTER_SERVICES = [
-  "Ortodoncia",
-  "Implantes Dentales",
-  "Diseño de Sonrisa",
-  "Odontopediatría",
-  "Periodoncia",
-  "Odontología Cosmética",
+type FooterLink = { label: string; href: string };
+
+const FOOTER_SERVICES: FooterLink[] = [
+  { label: "Ortodoncia Invisible", href: "/servicios/ortodoncia-invisible" },
+  { label: "Implantes Dentales", href: "/servicios/implantes-dentales" },
+  { label: "Diseño de Sonrisa", href: "/servicios/diseno-de-sonrisa" },
+  { label: "Odontopediatría", href: "/servicios/odontopediatria" },
+  { label: "Periodoncia", href: "/servicios/periodoncia" },
+  { label: "Blanqueamiento Dental", href: "/servicios/blanqueamiento-dental" },
 ];
 
-const FOOTER_TEAM = [
-  "Dra. Elisa Oliva de Sánchez",
-  "Dr. Felipe E. Magh Kwai Ben",
-  "Dr. Bernardo Lukowiecki",
-  "Dr. Daniel E. Wong",
-  "Dr. Diego F. Wong",
-  "Dr. Moisés Lukowiecki",
-];
+const FOOTER_TEAM: FooterLink[] = TEAM.map((member) => ({
+  label: member.name,
+  href: `/equipo/${member.slug}`,
+}));
 
 /* -------------------------------------------------------------------------- */
 /*                                   Navbar                                    */
@@ -67,15 +77,40 @@ export function Navbar() {
         </a>
 
         <div className="hidden items-center gap-7 lg:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-white transition-colors hover:text-mint"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) =>
+            link.children ? (
+              <div key={link.href} className="group relative">
+                <a
+                  href={link.href}
+                  className="flex items-center gap-1 text-sm font-medium text-white transition-colors hover:text-mint"
+                >
+                  {link.label}
+                  <Chevron className="transition-transform duration-200 group-hover:rotate-180" />
+                </a>
+                <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                  <div className="grid w-[520px] grid-cols-2 gap-1 rounded-2xl bg-white p-3 shadow-xl ring-1 ring-black/5">
+                    {link.children.map((child) => (
+                      <a
+                        key={child.href}
+                        href={child.href}
+                        className="rounded-lg px-3 py-2.5 text-sm font-medium text-teal-dark transition-colors hover:bg-cream hover:text-accent"
+                      >
+                        {child.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <a
+                key={link.href}
+                href={link.href}
+                className="text-sm font-medium text-white transition-colors hover:text-mint"
+              >
+                {link.label}
+              </a>
+            )
+          )}
         </div>
 
         <a
@@ -118,6 +153,12 @@ export function Navbar() {
 }
 
 function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [openSub, setOpenSub] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open) setOpenSub(null);
+  }, [open]);
+
   return (
     <div className="lg:hidden" aria-hidden={!open}>
       {/* Backdrop */}
@@ -139,7 +180,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             : "invisible -translate-y-3 opacity-0"
         }`}
       >
-        <nav className="mx-auto max-w-[1300px] px-5 py-4">
+        <nav className="mx-auto max-h-[calc(100vh-5rem)] max-w-[1300px] overflow-y-auto px-5 py-4">
           <ul className="flex flex-col">
             {NAV_LINKS.map((link, i) => (
               <li
@@ -149,27 +190,77 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                 }`}
                 style={{ transitionDelay: open ? `${80 + i * 45}ms` : "0ms" }}
               >
-                <a
-                  href={link.href}
-                  onClick={onClose}
-                  className="group flex items-center justify-between border-b border-white/10 py-4 text-lg font-medium text-white transition-colors hover:text-mint"
-                >
-                  {link.label}
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="text-mint/60 transition-transform group-hover:translate-x-1"
+                {link.children ? (
+                  <div className="border-b border-white/10">
+                    <div className="flex items-center">
+                      <a
+                        href={link.href}
+                        onClick={onClose}
+                        className="flex-1 py-4 text-lg font-medium text-white transition-colors hover:text-mint"
+                      >
+                        {link.label}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setOpenSub((cur) =>
+                            cur === link.href ? null : link.href
+                          )
+                        }
+                        aria-label={`Mostrar ${link.label}`}
+                        aria-expanded={openSub === link.href}
+                        className="grid h-11 w-11 place-items-center text-mint/70 transition-colors hover:text-white"
+                      >
+                        <Chevron
+                          className={`transition-transform duration-300 ${
+                            openSub === link.href ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                    </div>
+                    <div
+                      className={`overflow-hidden transition-all duration-300 ${
+                        openSub === link.href ? "max-h-[640px]" : "max-h-0"
+                      }`}
+                    >
+                      <ul className="flex flex-col gap-0.5 pb-3 pl-3">
+                        {link.children.map((child) => (
+                          <li key={child.href}>
+                            <a
+                              href={child.href}
+                              onClick={onClose}
+                              className="block rounded-lg py-2.5 pl-4 pr-3 text-base text-mint/80 transition-colors hover:bg-white/5 hover:text-white"
+                            >
+                              {child.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ) : (
+                  <a
+                    href={link.href}
+                    onClick={onClose}
+                    className="group flex items-center justify-between border-b border-white/10 py-4 text-lg font-medium text-white transition-colors hover:text-mint"
                   >
-                    <path d="M9 6l6 6-6 6" />
-                  </svg>
-                </a>
+                    {link.label}
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="text-mint/60 transition-transform group-hover:translate-x-1"
+                    >
+                      <path d="M9 6l6 6-6 6" />
+                    </svg>
+                  </a>
+                )}
               </li>
             ))}
           </ul>
@@ -209,6 +300,25 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         </nav>
       </div>
     </div>
+  );
+}
+
+function Chevron({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M6 9l6 6 6-6" />
+    </svg>
   );
 }
 
@@ -256,8 +366,34 @@ export function PageHeader({
   return (
     <section className="mx-auto max-w-[1300px] px-6 pt-10">
       <div className="relative overflow-hidden rounded-[28px] bg-teal-dark px-8 py-14 sm:px-12 sm:py-16">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-mint/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-12 -left-8 h-44 w-44 rounded-full bg-accent/20 blur-3xl" />
+        {/* Elementos decorativos del banner (distintos al home) */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          {/* Patrón de cuadrícula */}
+          <svg
+            className="absolute inset-0 h-full w-full text-white/[0.06]"
+            fill="none"
+            stroke="currentColor"
+          >
+            <defs>
+              <pattern
+                id="headerGrid"
+                width="44"
+                height="44"
+                patternUnits="userSpaceOnUse"
+              >
+                <path d="M44 0H0V44" strokeWidth="1" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#headerGrid)" />
+          </svg>
+          {/* Banda diagonal translúcida */}
+          <div className="absolute -right-24 top-0 h-[200%] w-40 -rotate-12 bg-gradient-to-b from-mint/10 to-transparent" />
+          {/* Aros sólidos a la derecha */}
+          <div className="absolute right-10 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full border-2 border-mint/15" />
+          <div className="absolute right-24 top-1/2 h-24 w-24 -translate-y-1/2 rounded-full border-2 border-accent/20" />
+          {/* Glow inferior */}
+          <div className="absolute -bottom-16 right-1/4 h-48 w-48 rounded-full bg-accent/15 blur-3xl" />
+        </div>
         <nav
           aria-label="Migas de pan"
           className="relative flex items-center gap-2 text-sm text-mint/80"
@@ -337,8 +473,8 @@ export function Footer() {
             </div>
           </div>
 
-          <FooterCol title="Servicios" links={FOOTER_SERVICES} href="/servicios" />
-          <FooterCol title="Equipo" links={FOOTER_TEAM} href="/equipo" />
+          <FooterCol title="Servicios" links={FOOTER_SERVICES} />
+          <FooterCol title="Equipo" links={FOOTER_TEAM} />
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-white">
@@ -416,11 +552,9 @@ function SocialLink({
 function FooterCol({
   title,
   links,
-  href = "#",
 }: {
   title: string;
-  links: string[];
-  href?: string;
+  links: FooterLink[];
 }) {
   return (
     <div>
@@ -429,9 +563,12 @@ function FooterCol({
       </h3>
       <ul className="mt-4 space-y-2 text-base">
         {links.map((link) => (
-          <li key={link}>
-            <a href={href} className="text-mint/80 transition-colors hover:text-white">
-              {link}
+          <li key={link.href}>
+            <a
+              href={link.href}
+              className="text-mint/80 transition-colors hover:text-white"
+            >
+              {link.label}
             </a>
           </li>
         ))}

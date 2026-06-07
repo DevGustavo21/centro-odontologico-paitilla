@@ -13,31 +13,37 @@ const SERVICES = [
     title: "Ortodoncia",
     description: "Corrige tu mordida con tecnología avanzada.",
     icon: IconAlign,
+    slug: "ortodoncia-invisible",
   },
   {
     title: "Implantes Dentales",
     description: "Recupera tu sonrisa de forma permanente.",
     icon: IconImplant,
+    slug: "implantes-dentales",
   },
   {
     title: "Diseño de Sonrisa",
     description: "Transforma tu estética dental.",
     icon: IconSmile,
+    slug: "diseno-de-sonrisa",
   },
   {
     title: "Odontopediatría",
     description: "Cuidado especializado para niños.",
     icon: IconChild,
+    slug: "odontopediatria",
   },
   {
     title: "Periodoncia",
     description: "Salud y tratamiento de encías.",
     icon: IconShield,
+    slug: "periodoncia",
   },
   {
     title: "Odontología Cosmética",
     description: "Blanqueamiento y carillas.",
     icon: IconSparkle,
+    slug: "blanqueamiento-dental",
   },
 ];
 
@@ -100,7 +106,39 @@ function Hero() {
   return (
     <section className="mx-auto max-w-[1300px] px-6 pt-16 pb-16">
       <div className="relative overflow-hidden rounded-[28px] bg-teal-dark">
-        <div className="grid items-stretch gap-0 md:grid-cols-2">
+        {/* Elementos decorativos del fondo */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          {/* Glows suaves */}
+          <div className="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-mint/20 blur-3xl" />
+          <div className="absolute -bottom-20 left-1/3 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
+          <div className="absolute -right-10 top-1/4 h-56 w-56 rounded-full bg-mint/10 blur-3xl" />
+          {/* Anillos concéntricos */}
+          <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10" />
+          <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-white/10" />
+          {/* Patrón de puntos */}
+          <svg
+            className="absolute right-8 bottom-8 h-28 w-28 text-white/10"
+            viewBox="0 0 100 100"
+            fill="currentColor"
+          >
+            <defs>
+              <pattern id="heroDots" width="16" height="16" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="2" />
+              </pattern>
+            </defs>
+            <rect width="100" height="100" fill="url(#heroDots)" />
+          </svg>
+          {/* Icono de diente translúcido */}
+          <svg
+            className="absolute left-6 bottom-4 h-24 w-24 text-white/5"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+          >
+            <path d="M12 2c-2 0-3 1-4.5 1S5 2 4 3.5 3 8 4 12s1.5 8 3 8 1.5-4 2.5-4 1 4 2.5 4 2-4 3-8 1-7 0-8.5S15 3 13.5 3 14 2 12 2z" />
+          </svg>
+        </div>
+
+        <div className="relative grid items-stretch gap-0 md:grid-cols-2">
           <div className="flex flex-col justify-center gap-6 p-9 md:p-14">
             <h1 className="font-heading text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Tu Sonrisa,
@@ -244,8 +282,9 @@ function Services() {
         {SERVICES.map((service) => {
           const Icon = service.icon;
           return (
-            <article
+            <a
               key={service.title}
+              href={`/servicios/${service.slug}`}
               className="group flex flex-col rounded-2xl border border-black/10 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-teal-dark/30 hover:shadow-md"
             >
               <div className="flex items-start justify-between">
@@ -254,13 +293,13 @@ function Services() {
                 </span>
                 <ArrowUpRight />
               </div>
-              <h3 className="mt-12 font-heading text-lg font-bold text-teal-dark">
+              <h3 className="mt-12 font-heading text-lg font-bold text-teal-dark transition-colors group-hover:text-accent">
                 {service.title}
               </h3>
               <p className="mt-2 text-base leading-relaxed text-ink-soft">
                 {service.description}
               </p>
-            </article>
+            </a>
           );
         })}
       </div>

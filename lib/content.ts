@@ -2,12 +2,28 @@
 /*                          Datos de contenido del sitio                      */
 /* -------------------------------------------------------------------------- */
 
+export type ServiceSection = {
+  heading: string;
+  paragraphs: string[];
+};
+
 export type Service = {
   slug: string;
   title: string;
   image: string;
   blurb: string;
+  tagline: string;
+  intro: string[];
+  benefits: string[];
+  sections: ServiceSection[];
+  gallery: string[];
 };
+
+const SERVICE_GALLERY = [
+  "/instalaciones/procedimiento.png",
+  "/instalaciones/consultorio.png",
+  "/instalaciones/odontopediatria.png",
+];
 
 export const SERVICES: Service[] = [
   {
@@ -16,6 +32,35 @@ export const SERVICES: Service[] = [
     image: "/servicios/blanqueamiento.png",
     blurb:
       "Recupera el brillo natural de tus dientes con un blanqueamiento profesional, seguro y de resultados visibles.",
+    tagline:
+      "Aclara el tono de tus dientes varios niveles en una sola visita, de forma segura y supervisada.",
+    intro: [
+      "El blanqueamiento dental es uno de los tratamientos estéticos más solicitados porque ofrece resultados notables en poco tiempo. Con el paso de los años, el café, el té, el vino, el tabaco y ciertos alimentos van manchando el esmalte y opacando la sonrisa.",
+      "En el Centro Odontológico Paitilla realizamos blanqueamientos profesionales con geles de grado clínico y protocolos seguros que protegen tu esmalte y tus encías, logrando un blanco natural y uniforme.",
+    ],
+    benefits: [
+      "Resultados visibles desde la primera sesión.",
+      "Geles profesionales que cuidan el esmalte.",
+      "Tratamiento personalizado según el tono deseado.",
+      "Opción en consultorio o con férulas para casa.",
+    ],
+    sections: [
+      {
+        heading: "¿Cómo es el procedimiento?",
+        paragraphs: [
+          "Primero realizamos una evaluación para confirmar que tus dientes y encías estén sanos. En muchos casos recomendamos una limpieza previa para potenciar el resultado.",
+          "Luego aplicamos el gel blanqueador protegiendo los tejidos blandos. En la modalidad en consultorio el efecto se acelera con luz, mientras que el sistema para casa utiliza férulas personalizadas que usas por unos días.",
+        ],
+      },
+      {
+        heading: "¿Cuánto dura el resultado?",
+        paragraphs: [
+          "Con los cuidados adecuados, el resultado puede mantenerse de uno a dos años. Evitar alimentos muy pigmentados y mantener buena higiene prolonga el efecto.",
+          "Te entregamos recomendaciones personalizadas y, si lo deseas, un kit de mantenimiento para conservar tu sonrisa luminosa por más tiempo.",
+        ],
+      },
+    ],
+    gallery: SERVICE_GALLERY,
   },
   {
     slug: "ortodoncia-invisible",
@@ -23,6 +68,33 @@ export const SERVICES: Service[] = [
     image: "/servicios/invisalign.png",
     blurb:
       "Alineadores transparentes y removibles para corregir tu sonrisa de forma discreta y cómoda.",
+    tagline:
+      "Endereza tus dientes sin brackets metálicos, con alineadores transparentes hechos a tu medida.",
+    intro: [
+      "La ortodoncia invisible utiliza una serie de alineadores transparentes y removibles que van moviendo los dientes de forma gradual hasta alcanzar la posición ideal. Es la alternativa preferida por adultos y jóvenes que buscan corregir su sonrisa sin que se note.",
+      "Cada juego de alineadores se fabrica a la medida a partir de un escaneo digital de tu boca, lo que permite planificar todo el tratamiento desde el inicio y visualizar el resultado final.",
+    ],
+    benefits: [
+      "Prácticamente invisibles: nadie notará que los usas.",
+      "Removibles para comer y cepillarte con normalidad.",
+      "Mayor comodidad, sin alambres ni brackets.",
+      "Planificación digital del resultado final.",
+    ],
+    sections: [
+      {
+        heading: "¿Para quién está indicada?",
+        paragraphs: [
+          "Es ideal para corregir apiñamiento, espacios entre dientes, mordidas y desalineaciones leves a moderadas. Tras una valoración, nuestro ortodoncista determina si es el tratamiento adecuado para tu caso.",
+        ],
+      },
+      {
+        heading: "¿Cuánto dura el tratamiento?",
+        paragraphs: [
+          "La duración varía según la complejidad, pero la mayoría de los tratamientos se completan entre 6 y 18 meses. Los alineadores se cambian cada una o dos semanas y se recomienda usarlos al menos 22 horas al día.",
+        ],
+      },
+    ],
+    gallery: SERVICE_GALLERY,
   },
   {
     slug: "ortodoncia-lingual",
@@ -30,6 +102,33 @@ export const SERVICES: Service[] = [
     image: "/servicios/lingual.png",
     blurb:
       "Brackets colocados por detrás de los dientes, totalmente ocultos a la vista durante el tratamiento.",
+    tagline:
+      "Toda la eficacia de los brackets fijos, colocados en la cara interna de los dientes para que nadie los vea.",
+    intro: [
+      "La ortodoncia lingual coloca los brackets en la parte posterior de los dientes, del lado de la lengua, por lo que permanecen completamente ocultos. Es la opción perfecta para quienes desean un tratamiento fijo sin renunciar a la estética.",
+      "Cada bracket se personaliza para adaptarse a la anatomía de tus dientes, ofreciendo precisión y resultados predecibles incluso en casos complejos.",
+    ],
+    benefits: [
+      "100% invisible desde el exterior.",
+      "Eficaz en casos simples y complejos.",
+      "Brackets personalizados para cada diente.",
+      "Ideal para profesionales y vida social activa.",
+    ],
+    sections: [
+      {
+        heading: "¿Es cómoda?",
+        paragraphs: [
+          "Al principio puede haber un breve período de adaptación de la lengua y la pronunciación, similar a cualquier ortodoncia. En pocos días la mayoría de los pacientes se acostumbra por completo.",
+        ],
+      },
+      {
+        heading: "Seguimiento profesional",
+        paragraphs: [
+          "Realizamos controles periódicos para ajustar el tratamiento y asegurar que cada movimiento dental ocurra según lo planificado, cuidando siempre la salud de tus encías y dientes.",
+        ],
+      },
+    ],
+    gallery: SERVICE_GALLERY,
   },
   {
     slug: "diseno-de-sonrisa",
@@ -37,6 +136,33 @@ export const SERVICES: Service[] = [
     image: "/servicios/diseno-sonrisa.png",
     blurb:
       "Planificamos cada detalle de tu sonrisa para lograr una estética armónica y natural.",
+    tagline:
+      "Combinamos arte y odontología para diseñar la sonrisa que siempre has querido, en armonía con tu rostro.",
+    intro: [
+      "El diseño de sonrisa es un tratamiento integral y personalizado en el que estudiamos la forma, el color, la proporción y la posición de tus dientes en relación con tus labios, encías y rostro para crear una sonrisa equilibrada y natural.",
+      "Utilizamos planificación digital para mostrarte una previsualización del resultado antes de comenzar, de modo que tomes decisiones con total confianza.",
+    ],
+    benefits: [
+      "Previsualización digital del resultado final.",
+      "Tratamiento totalmente personalizado.",
+      "Combina estética y función.",
+      "Resultados naturales y armónicos.",
+    ],
+    sections: [
+      {
+        heading: "¿Qué incluye?",
+        paragraphs: [
+          "Según cada caso, el diseño de sonrisa puede combinar blanqueamiento, carillas, coronas, ortodoncia o tratamientos de encía. Diseñamos un plan a la medida para alcanzar tus objetivos.",
+        ],
+      },
+      {
+        heading: "Un enfoque integral",
+        paragraphs: [
+          "Nuestro equipo multidisciplinario trabaja en conjunto para que cada detalle —desde la salud de las encías hasta el color del esmalte— contribuya a un resultado duradero y saludable.",
+        ],
+      },
+    ],
+    gallery: SERVICE_GALLERY,
   },
   {
     slug: "odontopediatria",
@@ -44,6 +170,33 @@ export const SERVICES: Service[] = [
     image: "/servicios/odontopediatria.png",
     blurb:
       "Cuidado dental especializado y cariñoso para los más pequeños de la casa.",
+    tagline:
+      "Cuidamos la sonrisa de tus hijos en un ambiente amigable, creando experiencias positivas desde pequeños.",
+    intro: [
+      "La odontopediatría es la especialidad dedicada al cuidado de la salud bucal de bebés, niños y adolescentes. Nuestro objetivo es que cada visita sea una experiencia agradable, libre de miedos, que siente las bases de una buena salud dental para toda la vida.",
+      "Contamos con consultorios pensados para los más pequeños y con la Dra. Elisa Oliva de Sánchez, con más de 25 años de experiencia atendiendo niños.",
+    ],
+    benefits: [
+      "Ambiente amigable y libre de miedos.",
+      "Especialista con amplia experiencia en niños.",
+      "Prevención de caries desde temprana edad.",
+      "Horarios flexibles que respetan la rutina escolar.",
+    ],
+    sections: [
+      {
+        heading: "¿Por qué elegir un dentista pediátrico?",
+        paragraphs: [
+          "Un dentista de niños está capacitado para atender a tu hijo de manera pedagógica, haciendo de la visita al dentista una experiencia positiva que le permita no tenerle miedo al odontopediatra.",
+        ],
+      },
+      {
+        heading: "Prevención desde temprano",
+        paragraphs: [
+          "La primera visita se recomienda alrededor del primer año de edad. Las revisiones periódicas, la aplicación de flúor y los selladores ayudan a prevenir caries y a mantener una dentición sana.",
+        ],
+      },
+    ],
+    gallery: SERVICE_GALLERY,
   },
   {
     slug: "rehabilitacion-oral",
@@ -51,6 +204,33 @@ export const SERVICES: Service[] = [
     image: "/servicios/rehabilitacion.png",
     blurb:
       "Devolvemos la función y estética a tu boca mediante tratamientos integrales y personalizados.",
+    tagline:
+      "Recupera la función, la estética y el confort de tu boca con un plan de tratamiento integral.",
+    intro: [
+      "La rehabilitación oral se encarga de restaurar la salud, función y estética de tu boca cuando existen múltiples dientes dañados, desgastados o perdidos. Combina distintas especialidades para devolverte una mordida cómoda y una sonrisa completa.",
+      "Realizamos un diagnóstico detallado de tu oclusión, dientes y encías para diseñar un plan a la medida que resuelva cada necesidad de forma ordenada.",
+    ],
+    benefits: [
+      "Recuperación de la función masticatoria.",
+      "Mejora estética integral de la sonrisa.",
+      "Tratamientos coordinados entre especialistas.",
+      "Soluciones duraderas y personalizadas.",
+    ],
+    sections: [
+      {
+        heading: "¿Qué tratamientos incluye?",
+        paragraphs: [
+          "Puede combinar coronas, puentes, incrustaciones, implantes, prótesis y ajustes de mordida. Cada plan se adapta a la condición y los objetivos del paciente.",
+        ],
+      },
+      {
+        heading: "Atención a la oclusión",
+        paragraphs: [
+          "Cuidamos especialmente la forma en que tus dientes encajan al morder, ya que una oclusión equilibrada es clave para la durabilidad de los tratamientos y para evitar molestias futuras.",
+        ],
+      },
+    ],
+    gallery: SERVICE_GALLERY,
   },
   {
     slug: "implantes-dentales",
@@ -58,6 +238,33 @@ export const SERVICES: Service[] = [
     image: "/servicios/implantes.png",
     blurb:
       "Reemplaza piezas perdidas con implantes de titanio que lucen y funcionan como dientes naturales.",
+    tagline:
+      "La solución más estable y natural para reemplazar dientes perdidos, sin afectar los dientes vecinos.",
+    intro: [
+      "Los implantes dentales son pequeños tornillos de titanio que se integran al hueso y sustituyen la raíz del diente perdido. Sobre ellos se coloca una corona, puente o prótesis que luce y funciona como un diente natural.",
+      "Son la alternativa más recomendada para recuperar piezas perdidas porque preservan el hueso, no dañan los dientes adyacentes y ofrecen gran estabilidad y confort.",
+    ],
+    benefits: [
+      "Aspecto y función de un diente natural.",
+      "No daña los dientes vecinos.",
+      "Preserva el hueso y previene su pérdida.",
+      "Solución fija y de larga duración.",
+    ],
+    sections: [
+      {
+        heading: "¿Cómo es el proceso?",
+        paragraphs: [
+          "Tras una evaluación con estudios de imagen, colocamos el implante mediante un procedimiento mínimamente invasivo. Luego se da un período de integración con el hueso y, finalmente, se coloca la corona definitiva.",
+        ],
+      },
+      {
+        heading: "Tecnología y planificación",
+        paragraphs: [
+          "Planificamos cada implante con precisión para garantizar la mejor posición, estética y función, siguiendo los más altos estándares de bioseguridad.",
+        ],
+      },
+    ],
+    gallery: SERVICE_GALLERY,
   },
   {
     slug: "cirugia-oral-maxilofacial",
@@ -65,6 +272,33 @@ export const SERVICES: Service[] = [
     image: "/servicios/cirugia.png",
     blurb:
       "Procedimientos quirúrgicos avanzados con los más altos estándares de bioseguridad.",
+    tagline:
+      "Procedimientos quirúrgicos de la boca y los maxilares, realizados con seguridad y precisión.",
+    intro: [
+      "La cirugía oral y maxilofacial abarca procedimientos quirúrgicos relacionados con los dientes, la boca, los maxilares y las estructuras faciales. Desde la extracción de muelas del juicio hasta cirugías más complejas, nuestro equipo actúa con la máxima precisión y cuidado.",
+      "Trabajamos con protocolos rigurosos de bioseguridad y técnicas modernas para que tu procedimiento sea seguro y tu recuperación lo más cómoda posible.",
+    ],
+    benefits: [
+      "Extracción segura de muelas del juicio.",
+      "Cirugías de implantes y de hueso.",
+      "Altos estándares de bioseguridad.",
+      "Acompañamiento en todo el postoperatorio.",
+    ],
+    sections: [
+      {
+        heading: "Procedimientos frecuentes",
+        paragraphs: [
+          "Realizamos extracciones simples y quirúrgicas, exposición de dientes retenidos, injertos óseos, frenillos y otros procedimientos necesarios para preparar o complementar otros tratamientos.",
+        ],
+      },
+      {
+        heading: "Tu seguridad es primero",
+        paragraphs: [
+          "Antes de cualquier cirugía realizamos una evaluación completa y te explicamos cada paso, los cuidados previos y las indicaciones para una recuperación rápida y sin complicaciones.",
+        ],
+      },
+    ],
+    gallery: SERVICE_GALLERY,
   },
   {
     slug: "endodoncia",
@@ -72,6 +306,33 @@ export const SERVICES: Service[] = [
     image: "/servicios/endodoncia.png",
     blurb:
       "Tratamientos de conducto y atención de urgencias dentales disponibles las 24 horas.",
+    tagline:
+      "Salvamos tu diente y aliviamos el dolor con tratamientos de conducto y atención de urgencias las 24 horas.",
+    intro: [
+      "La endodoncia, o tratamiento de conducto, está indicada cuando la pulpa del diente se inflama o infecta. Lejos de ser un procedimiento temido, hoy es preciso y cómodo, y permite conservar el diente natural evitando su extracción.",
+      "Además, ofrecemos un servicio de urgencias dentales disponible las 24 horas para atenderte cuando un dolor intenso, un golpe o una infección no pueden esperar.",
+    ],
+    benefits: [
+      "Alivio del dolor de forma inmediata.",
+      "Conserva tu diente natural.",
+      "Tecnología de magnificación e instrumentación rotatoria.",
+      "Atención de urgencias disponible 24 horas.",
+    ],
+    sections: [
+      {
+        heading: "¿Cuándo necesito una endodoncia?",
+        paragraphs: [
+          "Si sientes dolor al masticar, sensibilidad prolongada al frío o calor, o notas oscurecimiento de un diente, es momento de una valoración. Actuar a tiempo aumenta las probabilidades de salvar la pieza.",
+        ],
+      },
+      {
+        heading: "Urgencias dentales 24 horas",
+        paragraphs: [
+          "Las emergencias no avisan. Si tienes un dolor intenso, una fractura o la pérdida de una pieza, escríbenos por WhatsApp o llámanos: nuestro equipo está preparado para brindarte atención lo antes posible.",
+        ],
+      },
+    ],
+    gallery: SERVICE_GALLERY,
   },
   {
     slug: "periodoncia",
@@ -79,8 +340,39 @@ export const SERVICES: Service[] = [
     image: "/servicios/periodoncia.png",
     blurb:
       "Salud, prevención y tratamiento de las encías para una base sólida de tu sonrisa.",
+    tagline:
+      "Cuidamos la salud de tus encías y del hueso que sostiene tus dientes, la base de una sonrisa sana.",
+    intro: [
+      "La periodoncia es la especialidad encargada de la salud de las encías y de los tejidos que soportan los dientes. La enfermedad periodontal, si no se trata, puede provocar sangrado, retracción de encías e incluso la pérdida de dientes.",
+      "Con una evaluación a tiempo y tratamientos adecuados, prevenimos y controlamos estas afecciones para que tu sonrisa tenga una base firme y saludable.",
+    ],
+    benefits: [
+      "Tratamiento del sangrado y la inflamación.",
+      "Prevención de la pérdida de dientes.",
+      "Limpiezas profundas y mantenimiento periodontal.",
+      "Cuidado especializado de las encías.",
+    ],
+    sections: [
+      {
+        heading: "Señales de alerta",
+        paragraphs: [
+          "El sangrado al cepillarte, el mal aliento persistente, las encías enrojecidas o retraídas y la movilidad dental son signos de enfermedad periodontal que conviene atender cuanto antes.",
+        ],
+      },
+      {
+        heading: "Prevención y mantenimiento",
+        paragraphs: [
+          "Una buena higiene en casa, sumada a limpiezas profesionales periódicas, es la mejor forma de mantener tus encías sanas. Diseñamos un plan de mantenimiento según tus necesidades.",
+        ],
+      },
+    ],
+    gallery: SERVICE_GALLERY,
   },
 ];
+
+export function getServiceBySlug(slug: string): Service | undefined {
+  return SERVICES.find((service) => service.slug === slug);
+}
 
 export type TeamSection = {
   heading: string;
